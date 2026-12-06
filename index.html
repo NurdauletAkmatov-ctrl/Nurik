@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Камиллы</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #3d242c;
+      background: linear-gradient(145deg, #ffeef4 0%, #ffd6e5 45%, #ffe6d9 100%);
+      background-size: 240% 240%;
+      animation: bgShift 10s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Взрыв сердечек и поцелуйчиков */
+    .burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 24px;
+      animation: flyHeart 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes flyHeart {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); }
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(214, 75, 122, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeScreen 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeScreen {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Розовая верхняя зона с зайкой как на референсе */
+    .bunny-zone {
+      background: linear-gradient(180deg, #f9d5e2 0%, #fce4ec 100%);
+      padding: 22px 16px 12px;
+      text-align: center;
+      position: relative;
+    }
+
+    .bunny-svg {
+      width: 185px;
+      height: 185px;
+      display: block;
+      margin: 0 auto;
+      animation: bunnyBob 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bunnyBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Нижняя белая часть карточки */
+    .body-zone {
+      background: #ffffff;
+      padding: 20px 20px 26px;
+      text-align: center;
+    }
+
+    .full-zone {
+      background: #ffffff;
+      padding: 24px 20px 26px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #2f1c23;
+      line-height: 1.32;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #2f1c23;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #7c5b66;
+      line-height: 1.45;
+    }
+
+    /* Арена с кнопкой-сердцем "Да" и убегающей "Нет" */
+    .choice-arena {
+      position: relative;
+      height: 120px;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+
+    .heart-btn {
+      position: relative;
+      width: 108px;
+      height: 98px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: heartBeat 1.9s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .heart-btn svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 8px 16px rgba(226, 62, 118, 0.35));
+    }
+
+    .heart-btn span {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: -6px;
+    }
+
+    .no-pill {
+      min-width: 135px;
+      padding: 13px 22px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1.5px solid #e7d7dd;
+      color: #8b737b;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: transform 0.16s ease;
+    }
+
+    /* Длинная розовая кнопка как на 4 скрине */
+    .pink-pill-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #eb3b7a, #f2558d);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(235, 59, 122, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .pink-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .soft-pill-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: #fff0f5;
+      border: 1.5px solid #f7c3d5;
+      color: #b53463;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Слайды фильмов */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #b53463;
+      margin-bottom: 10px;
+    }
+
+    .poster-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fce4ec;
+      border: 2px solid #f9d5e2;
+      margin-bottom: 12px;
+      animation: posterIn 0.32s ease;
+    }
+
+    @keyframes posterIn {
+      from { opacity: 0.35; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .poster-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .movie-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #2f1c23;
+      margin-bottom: 4px;
+    }
+
+    /* Декабрь и пример */
+    .month-chip {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #ffe6ef;
+      color: #c22e65;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .math-card {
+      background: #fff4f8;
+      border: 2px solid #f9c8da;
+      border-radius: 20px;
+      padding: 16px;
+      font-size: 32px;
+      font-weight: 900;
+      color: #3d1d29;
+      margin: 12px 0;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ans-btn {
+      padding: 14px 0;
+      border-radius: 16px;
+      border: 2px solid #f7c3d5;
+      background: #ffffff;
+      color: #3d1d29;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ans-btn:active {
+      background: #ffe6ef;
+      transform: scale(0.96);
+    }
+
+    .math-feedback {
+      min-height: 22px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #d6336c;
+    }
+
+    /* Тёмно-золотой билет как на 1 скрине */
+    .slot-bar {
+      height: 10px;
+      background: #4a1525;
+      border-radius: 999px;
+      margin: 4px 10px 0;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .luxe-ticket {
+      margin: -3px 18px 18px;
+      background: linear-gradient(160deg, #3a2318 0%, #24140e 100%);
+      color: #f6d58e;
+      border-radius: 0 0 18px 18px;
+      padding: 18px 16px 16px;
+      border: 1.5px solid #c99b49;
+      border-top: none;
+      text-align: left;
+      box-shadow: 0 16px 32px rgba(45, 22, 14, 0.3);
+      animation: printTicket 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes printTicket {
+      from { opacity: 0; transform: translateY(-28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lt-brand {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #c99b49;
+      margin-bottom: 6px;
+    }
+
+    .lt-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffe3a3;
+      margin-bottom: 4px;
+    }
+
+    .lt-guest {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #d7b679;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(246, 213, 142, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .lt-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff3d6;
+      margin-bottom: 10px;
+    }
+
+    .lt-movie {
+      background: rgba(255, 227, 163, 0.12);
+      border: 1px solid rgba(246, 213, 142, 0.3);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffe8b3;
+      margin-bottom: 12px;
+    }
+
+    .lt-barcode {
+      height: 28px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f6d58e 0px,
+        #f6d58e 2px,
+        transparent 2px,
+        transparent 5px,
+        #f6d58e 5px,
+        #f6d58e 8px,
+        transparent 8px,
+        transparent 10px
+      );
+      opacity: 0.85;
+      margin-bottom: 12px;
+    }
+
+    .lt-send {
+      background: linear-gradient(90deg, #eb3b7a, #f2558d);
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="burst-layer" id="burstLayer"></div>
+
+  <div class="card-shell">
+    <!-- Экран 1: Зайка с сердечком + Да (сердце) / убегающая Нет -->
+    <section class="screen active" id="screenInvite">
+      <div class="bunny-zone">
+        <svg class="bunny-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Левое ушко -->
+          <ellipse cx="82" cy="54" rx="18" ry="44" transform="rotate(-12 82 54)" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <ellipse cx="82" cy="56" rx="9" ry="30" transform="rotate(-12 82 56)" fill="#F9B8CE"/>
+          <!-- Правое ушко -->
+          <ellipse cx="138" cy="54" rx="18" ry="44" transform="rotate(12 138 54)" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <ellipse cx="138" cy="56" rx="9" ry="30" transform="rotate(12 138 56)" fill="#F9B8CE"/>
+          <!-- Голова -->
+          <ellipse cx="110" cy="112" rx="54" ry="46" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <!-- Глазки -->
+          <path d="M84 106C87 100 95 100 98 106" stroke="#3D242C" stroke-width="4" stroke-linecap="round"/>
+          <path d="M122 106C125 100 133 100 136 106" stroke="#3D242C" stroke-width="4" stroke-linecap="round"/>
+          <!-- Щёчки -->
+          <ellipse cx="77" cy="118" rx="10" ry="6" fill="#FF9EBB" opacity="0.7"/>
+          <ellipse cx="143" cy="118" rx="10" ry="6" fill="#FF9EBB" opacity="0.7"/>
+          <!-- Носик и ротик -->
+          <polygon points="106,115 114,115 110,120" fill="#FF759F"/>
+          <path d="M103 123C106 127 110 125 110 122C110 125 114 127 117 123" stroke="#3D242C" stroke-width="3" stroke-linecap="round"/>
+          <!-- Тельце -->
+          <path d="M68 152C68 134 152 134 152 152L158 196H62L68 152Z" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <!-- Большое сердце в лапках -->
+          <path d="M110 192C110 192 70 166 70 144C70 131 80 122 92 122C100 122 107 127 110 133C113 127 120 122 128 122C140 122 150 131 150 144C150 166 110 192 110 192Z" fill="#F2729B" stroke="#3D242C" stroke-width="4"/>
+          <path d="M84 136C86 131 91 129 95 130" stroke="#FFD6E5" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Лапки -->
+          <ellipse cx="74" cy="156" rx="13" ry="10" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <ellipse cx="146" cy="156" rx="13" ry="10" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+        </svg>
+      </div>
+
+      <div class="body-zone">
+        <h1>Камилла, прости меня, пойдём в кино? 💗</h1>
+        <p>Выбирай ответ 🍿✨</p>
+
+        <div class="choice-arena" id="arena">
+          <button class="heart-btn" type="button" onclick="sayYes()">
+            <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 102C60 102 8 68 8 34C8 17 21 5 37 5C47 5 55 11 60 19C65 11 73 5 83 5C99 5 112 17 112 34C112 68 60 102 60 102Z" fill="#DF2E73"/>
+            </svg>
+            <span>Да</span>
+          </button>
+
+          <button class="no-pill" id="noBtn" type="button" onmouseover="runNo()" ontouchstart="runNo()" onclick="runNo()">Нет</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Экран 2: Смущённый зайка + Да-да-да! Молодец, Камилла -->
+    <section class="screen" id="screenYes">
+      <div class="bunny-zone">
+        <svg class="bunny-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Сердечки вокруг -->
+          <path d="M46 72C46 72 32 62 32 54C32 49 36 46 40 46C43 46 45 48 46 50C47 48 49 46 52 46C56 46 60 49 60 54C60 62 46 72 46 72Z" fill="#F2729B" stroke="#3D242C" stroke-width="3"/>
+          <path d="M174 68C174 68 160 58 160 50C160 45 164 42 168 42C171 42 173 44 174 46C175 44 177 42 180 42C184 42 188 45 188 50C188 58 174 68 174 68Z" fill="#FF9E7D" stroke="#3D242C" stroke-width="3"/>
+          <path d="M110 34C110 34 98 25 98 18C98 14 101 11 105 11C107 11 109 13 110 15C111 13 113 11 115 11C119 11 122 14 122 18C122 25 110 34 110 34Z" fill="#F2729B" stroke="#3D242C" stroke-width="3"/>
+          <!-- Ушки -->
+          <ellipse cx="84" cy="58" rx="17" ry="42" transform="rotate(-10 84 58)" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <ellipse cx="84" cy="60" rx="8" ry="28" transform="rotate(-10 84 60)" fill="#F9B8CE"/>
+          <ellipse cx="136" cy="58" rx="17" ry="42" transform="rotate(14 136 58)" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <ellipse cx="136" cy="60" rx="8" ry="28" transform="rotate(14 136 60)" fill="#F9B8CE"/>
+          <!-- Голова -->
+          <ellipse cx="110" cy="112" rx="52" ry="44" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <!-- Счастливые жмурки -->
+          <path d="M82 103L94 108L82 113" stroke="#3D242C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M138 103L126 108L138 113" stroke="#3D242C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Румянец -->
+          <ellipse cx="110" cy="116" rx="34" ry="8" fill="#FF9EBB" opacity="0.55"/>
+          <!-- Тельце -->
+          <path d="M70 150C70 134 150 134 150 150L156 196H64L70 150Z" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <!-- Бантик -->
+          <polygon points="110,152 94,143 94,161" fill="#FF9E7D" stroke="#3D242C" stroke-width="3"/>
+          <polygon points="110,152 126,143 126,161" fill="#FF9E7D" stroke="#3D242C" stroke-width="3"/>
+          <circle cx="110" cy="152" r="5" fill="#F2729B" stroke="#3D242C" stroke-width="3"/>
+          <!-- Лапки у щёчек -->
+          <ellipse cx="80" cy="128" rx="15" ry="18" transform="rotate(-15 80 128)" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+          <ellipse cx="140" cy="128" rx="15" ry="18" transform="rotate(15 140 128)" fill="#FFF8F3" stroke="#3D242C" stroke-width="4"/>
+        </svg>
+      </div>
+
+      <div class="body-zone">
+        <h2>Да-да-да! Молодец, Камилла 🥰</h2>
+        <p>Погнали выбирать фильм по очереди 🍿✨</p>
+        <button class="pink-pill-btn" type="button" onclick="startSlides()">Да, да, ДА 💗</button>
+      </div>
+    </section>
+
+    <!-- Экран 3: Поочерёдные слайды фильмов -->
+    <section class="screen" id="screenMovies">
+      <div class="full-zone">
+        <div class="slide-header">
+          <span>🍿 Выбери фильм</span>
+          <span id="movieCounter">1 / 3</span>
+        </div>
+
+        <div class="poster-frame" id="posterFrame">
+          <img id="movieImg" alt="Постер фильма" />
+        </div>
+        <div class="movie-name" id="movieTitle"></div>
+
+        <button class="pink-pill-btn" type="button" onclick="goToDecemberMath()">Выбрать этот фильм 🎟️</button>
+        <button class="soft-pill-btn" type="button" onclick="nextMovie()">Следующий слайд →</button>
+      </div>
+    </section>
+
+    <!-- Экран 4: Декабрь + Пример 81 : 9 после фильма -->
+    <section class="screen" id="screenMath">
+      <div class="full-zone">
+        <div class="month-chip">❄️ Декабрь</div>
+        <h2>Реши пример:</h2>
+        <div class="math-card">81 : 9 = ?</div>
+
+        <div class="answers-grid">
+          <button class="ans-btn" type="button" onclick="checkAnswer(8)">8</button>
+          <button class="ans-btn" type="button" onclick="checkAnswer(5)">5</button>
+          <button class="ans-btn" type="button" onclick="checkAnswer(9)">9</button>
+        </div>
+        <div class="math-feedback" id="mathHint"></div>
+      </div>
+    </section>
+
+    <!-- Экран 5: Билет выезжает из прорези + Скинь билет мне -->
+    <section class="screen" id="screenTicket">
+      <div class="full-zone">
+        <div class="slot-bar"></div>
+        <div class="luxe-ticket">
+          <div class="lt-brand">CINEMA PASS • VIP</div>
+          <div class="lt-title">Билет в кино</div>
+          <div class="lt-guest">ГОСТЬ: КАМИЛЛА</div>
+          <div class="lt-meta">
+            <span>ДЕКАБРЬ</span>
+            <span>РЕШЕНИЕ: 9 ✓</span>
+          </div>
+          <div class="lt-movie" id="ticketMovie"></div>
+          <div class="lt-barcode"></div>
+          <div class="lt-send">Скинь билет мне 💌</div>
+        </div>
+
+        <h2>Рад, что согласилась 💗</h2>
+        <p>Жду твой скриншот билета, чтобы всё организовать 🍿✨</p>
+        <button class="soft-pill-btn" type="button" onclick="startSlides()">Поменять фильм</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const movies = [
+      { base: "IMG_5368", name: "Полчанки 2 🎉" },
+      { base: "IMG_5369", name: "Тентек кыз 😂" },
+      { base: "IMG_5370", name: "Голодные игры: Баллада о змеях и певчих птицах 🔥" }
+    ];
+
+    const exts = [".jpg", ".jpeg", ".JPG", ".JPEG"];
+    let idx = 0;
+
+    function goScreen(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function spawnHeartBurst() {
+      const layer = document.getElementById("burstLayer");
+      const icons = ["💗", "💖", "💋", "💕", "💘", "💞"];
+      for (let i = 0; i < 26; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = icons[i % icons.length];
+        el.style.left = "50%";
+        el.style.top = "52%";
+        const angle = (Math.PI * 2 * i) / 26 + (Math.random() * 0.4 - 0.2);
+        const dist = 110 + Math.random() * 190;
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist - 40}px`);
+        el.style.setProperty("--rot", `${Math.floor(Math.random() * 90 - 45)}deg`);
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1850);
+      }
+    }
+
+    function sayYes() {
+      spawnHeartBurst();
+      goScreen("screenYes");
+    }
+
+    function loadImg(img, base) {
+      let i = 0;
+      function nextTry() {
+        if (i >= exts.length) return;
+        img.src = base + exts[i++];
+      }
+      img.onerror = nextTry;
+      nextTry();
+    }
+
+    function renderMovie() {
+      const m = movies[idx];
+      const frame = document.getElementById("posterFrame");
+      frame.style.animation = "none";
+      void frame.offsetWidth;
+      frame.style.animation = "posterIn 0.32s ease";
+
+      loadImg(document.getElementById("movieImg"), m.base);
+      document.getElementById("movieTitle").textContent = m.name;
+      document.getElementById("movieCounter").textContent = `${idx + 1} / ${movies.length}`;
+    }
+
+    function startSlides() {
+      idx = 0;
+      renderMovie();
+      goScreen("screenMovies");
+    }
+
+    function nextMovie() {
+      idx = (idx + 1) % movies.length;
+      renderMovie();
+    }
+
+    function goToDecemberMath() {
+      document.getElementById("mathHint").textContent = "";
+      goScreen("screenMath");
+    }
+
+    function checkAnswer(num) {
+      const hint = document.getElementById("mathHint");
+      if (num === 9) {
+        hint.textContent = "Правильно! Открываю билет ✨";
+        document.getElementById("ticketMovie").textContent = movies[idx].name;
+        spawnHeartBurst();
+        setTimeout(() => {
+          hint.textContent = "";
+          goScreen("screenTicket");
+        }, 600);
+      } else {
+        hint.textContent = "Не-а, попробуй ещё раз 💕";
+      }
+    }
+
+    function runNo() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.floor(Math.random() * 110) - 90;
+      const y = Math.floor(Math.random() * 64) - 32;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    renderMovie();
+  </script>
+</body>
+</html>
