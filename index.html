@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Камиллы</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #ff2a85 0%, #7b2cbf 45%, #1d1e62 100%);
+      background-size: 260% 260%;
+      animation: bgShift 11s ease infinite;
+      overflow-x: hidden;
+      padding: 24px 16px 64px;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Живые фоновые смайлики */
+    .floating-emojis {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-emoji {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.36;
+      animation: floatSlow 8s ease-in-out infinite;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+    }
+
+    .bg-emoji:nth-child(1) { top: 7%; left: 6%; animation-delay: 0s; font-size: 32px; }
+    .bg-emoji:nth-child(2) { top: 14%; right: 8%; animation-delay: -1.5s; font-size: 28px; }
+    .bg-emoji:nth-child(3) { top: 38%; left: 5%; animation-delay: -3s; font-size: 30px; }
+    .bg-emoji:nth-child(4) { top: 54%; right: 6%; animation-delay: -4.5s; font-size: 34px; }
+    .bg-emoji:nth-child(5) { bottom: 18%; left: 9%; animation-delay: -6s; font-size: 28px; }
+    .bg-emoji:nth-child(6) { bottom: 9%; right: 10%; animation-delay: -2.2s; font-size: 32px; }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(-8deg) scale(1);
+      }
+      50% {
+        transform: translateY(-18px) rotate(10deg) scale(1.14);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 28px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffbe0b, #ff006e, #3a86ff);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(255, 0, 110, 0.35);
+    }
+
+    .wiggle {
+      display: inline-block;
+      animation: wiggleEmoji 2s ease-in-out infinite;
+    }
+
+    @keyframes wiggleEmoji {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50% { transform: rotate(12deg) scale(1.22); }
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #ffe5f1, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .movies-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .movie-card {
+      border-radius: 24px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .movie-card:nth-child(1) {
+      background: linear-gradient(135deg, rgba(6, 214, 160, 0.48), rgba(17, 138, 178, 0.52));
+    }
+
+    .movie-card:nth-child(2) {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.5), rgba(124, 58, 237, 0.52));
+    }
+
+    .movie-card:nth-child(3) {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.5), rgba(190, 24, 93, 0.52));
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.38);
+    }
+
+    .movie-card.selected {
+      outline: 3px solid #ffd166;
+      box-shadow: 0 0 28px rgba(255, 209, 102, 0.65);
+    }
+
+    .poster-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .movie-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .movie-name {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .movie-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+    }
+
+    .choose-btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #16102b;
+      background: linear-gradient(90deg, #ffd166, #ff9f1c, #ff5d8f);
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease;
+    }
+
+    .choose-btn:active {
+      transform: scale(0.97);
+    }
+
+    .invite-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 26px;
+      padding: 24px 18px;
+      text-align: center;
+      position: relative;
+      min-height: 170px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .invite-question {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .buttons-arena {
+      position: relative;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    #yesBtn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 28px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #06d6a0, #118ab2);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(6, 214, 160, 0.4);
+      z-index: 2;
+    }
+
+    #noBtn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 24px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ef476f, #ff758f);
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(239, 71, 111, 0.35);
+      transition: transform 0.18s ease;
+      z-index: 3;
+    }
+
+    .result-banner {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(6, 214, 160, 0.38), rgba(255, 209, 102, 0.38));
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .result-banner.show {
+      display: block;
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-emojis" aria-hidden="true">
+    <div class="bg-emoji">✨</div>
+    <div class="bg-emoji">🎬</div>
+    <div class="bg-emoji">🍿</div>
+    <div class="bg-emoji">💖</div>
+    <div class="bg-emoji">🌟</div>
+    <div class="bg-emoji">🫶</div>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">
+        <span class="wiggle">✨</span>
+        <span>СПЕЦИАЛЬНО ДЛЯ ТЕБЯ</span>
+        <span class="wiggle">🎬</span>
+      </div>
+      <h1>Камилла, пойдём в кино?</h1>
+      <p class="subtitle">
+        Выбирай фильм, который больше всего заходит <span class="wiggle">🍿</span> — сделаем этот вечер ярким и классным <span class="wiggle">💖</span>
+      </p>
+    </section>
+
+    <h2 class="section-title">Выбери фильм <span class="wiggle">🎥</span></h2>
+
+    <section class="movies-list" id="moviesList">
+      <article class="movie-card" data-movie="Полчанки 2">
+        <div class="poster-wrap">
+          <img src="IMG_5368.jpg" alt="Полчанки 2" />
+        </div>
+        <div class="movie-header">
+          <div class="movie-name">Полчанки 2</div>
+          <span class="movie-tag">🎉 Весёлый вайб</span>
+        </div>
+        <button class="choose-btn" type="button">Выбрать этот фильм</button>
+      </article>
+
+      <article class="movie-card" data-movie="Тентек кыз">
+        <div class="poster-wrap">
+          <img src="IMG_5369.jpg" alt="Тентек кыз" />
+        </div>
+        <div class="movie-header">
+          <div class="movie-name">Тентек кыз</div>
+          <span class="movie-tag">😂 Комедия</span>
+        </div>
+        <button class="choose-btn" type="button">Выбрать этот фильм</button>
+      </article>
+
+      <article class="movie-card" data-movie="Голодные игры: Баллада о змеях и певчих птицах">
+        <div class="poster-wrap">
+          <img src="IMG_5370.jpg" alt="Голодные игры: Баллада о змеях и певчих птицах" />
+        </div>
+        <div class="movie-header">
+          <div class="movie-name">Голодные игры: Баллада о змеях и певчих птицах</div>
+          <span class="movie-tag">🔥 Драма / Экшн</span>
+        </div>
+        <button class="choose-btn" type="button">Выбрать этот фильм</button>
+      </article>
+    </section>
+
+    <section class="invite-box" id="inviteBox">
+      <div class="invite-question">
+        Камилла, договорились? <span class="wiggle">🥰</span>
+      </div>
+      <div class="buttons-arena" id="arena">
+        <button id="yesBtn" type="button">Да! 💖</button>
+        <button id="noBtn" type="button">Нет 🙄</button>
+      </div>
+      <div class="result-banner" id="resultBanner"></div>
+    </section>
+  </main>
+
+  <script>
+    const cards = document.querySelectorAll(".movie-card");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const arena = document.getElementById("arena");
+    const resultBanner = document.getElementById("resultBanner");
+
+    let selectedMovie = "";
+
+    function updateBanner() {
+      resultBanner.classList.add("show");
+      if (selectedMovie) {
+        resultBanner.innerHTML = `Супер, Камилла! 💖 Жду тебя на «<b>${selectedMovie}</b>» 🍿✨`;
+      } else {
+        resultBanner.innerHTML = `Ура, Камилла! 💖 Осталось только выбрать фильм выше 🎬✨`;
+      }
+    }
+
+    cards.forEach((card) => {
+      const btn = card.querySelector(".choose-btn");
+      const selectAction = () => {
+        cards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedMovie = card.dataset.movie;
+        updateBanner();
+      };
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectAction();
+      });
+      card.addEventListener("click", selectAction);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      updateBanner();
+    });
+
+    function moveNoButton() {
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(0, arenaRect.width - btnRect.width);
+      const randomX = Math.random() * maxX - (arenaRect.width - btnRect.width) / 2;
+      const randomY = (Math.random() - 0.5) * 34;
+
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+  </script>
+</body>
+</html>
