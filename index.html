@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Приглашение на свидание ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 100%);
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(214, 51, 108, 0.18);
+      position: relative;
+      z-index: 2;
+    }
+    .slide {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .slide.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-box {
+      background: linear-gradient(180deg, #f9d5df 0%, #fce8ee 100%);
+      padding: 28px 20px 22px;
+      text-align: center;
+    }
+    .bunny-emoji {
+      font-size: 96px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 12px rgba(230, 57, 115, 0.2));
+      user-select: none;
+    }
+    .content-box {
+      padding: 22px 20px 28px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 20px;
+      color: #2b2b2b;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .subtext {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 22px;
+    }
+
+    /* Кнопка-сердце и убегающая кнопка Нет */
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      min-height: 95px;
+      position: relative;
+    }
+    .heart-btn {
+      position: relative;
+      width: 86px;
+      height: 78px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .heart-btn:active {
+      transform: scale(0.93);
+    }
+    .heart-btn svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: #e3266a;
+      filter: drop-shadow(0 6px 14px rgba(227, 38, 106, 0.35));
+    }
+    .heart-btn span {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    #noBtn {
+      background: #f5f5f7;
+      color: #666;
+      border: 1px solid #e2e2e6;
+      border-radius: 50px;
+      padding: 12px 26px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: left 0.16s ease, top 0.16s ease;
+      z-index: 20;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: #e3266a;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 24px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(227, 38, 106, 0.32);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .primary-btn:hover {
+      background: #cc1e5d;
+    }
+    .primary-btn:active {
+      transform: scale(0.97);
+    }
+    .primary-btn:disabled {
+      background: #f2a2bf;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Карточки фильмов */
+    .movies-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .movie-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: #fff5f8;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .movie-card.selected {
+      border-color: #e3266a;
+      background: #ffe6ef;
+      box-shadow: 0 4px 14px rgba(227, 38, 106, 0.15);
+    }
+    .movie-poster {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #ffd1e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .movie-info h3 {
+      font-size: 16px;
+      color: #222;
+      margin-bottom: 3px;
+    }
+    .movie-info p {
+      font-size: 13px;
+      color: #777;
+    }
+
+    /* Загадка с вычислением даты */
+    .math-box {
+      background: #fff5f8;
+      border: 2px solid #f7c8d8;
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 18px;
+    }
+    .math-equation {
+      font-size: 28px;
+      font-weight: 800;
+      color: #e3266a;
+      margin-bottom: 6px;
+    }
+    .math-hint {
+      font-size: 13px;
+      color: #777;
+    }
+    .choices-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .choice-btn {
+      padding: 16px 10px;
+      font-size: 20px;
+      font-weight: 700;
+      border-radius: 16px;
+      border: 2px solid #f3c6d6;
+      background: #fff;
+      color: #2b2b2b;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover {
+      border-color: #e3266a;
+      background: #fff0f5;
+    }
+    .choice-btn.wrong {
+      border-color: #ff4d6d;
+      background: #ffe3e8;
+      color: #c9184a;
+      animation: shake 0.3s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .feedback-msg {
+      min-height: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e3266a;
+    }
+
+    /* Финальный билет */
+    .ticket {
+      background: linear-gradient(145deg, #2b1d19 0%, #3d2822 100%);
+      color: #f8e5c8;
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(43, 29, 25, 0.35);
+      border: 1px solid rgba(248, 229, 200, 0.25);
+    }
+    .ticket-top {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d4af7a;
+      margin-bottom: 6px;
+    }
+    .ticket-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff3de;
+      margin-bottom: 14px;
+    }
+    .ticket-divider {
+      border-top: 2px dashed rgba(248, 229, 200, 0.25);
+      margin: 14px 0;
+    }
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .ticket-row span:first-child {
+      color: #c9b08e;
+    }
+    .ticket-row span:last-child {
+      font-weight: 700;
+      color: #fff;
+      text-align: right;
+      max-width: 62%;
+    }
+    .barcode {
+      margin-top: 14px;
+      height: 34px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f8e5c8 0px,
+        #f8e5c8 2px,
+        transparent 2px,
+        transparent 5px,
+        #f8e5c8 5px,
+        #f8e5c8 9px,
+        transparent 9px,
+        transparent 11px
+      );
+      opacity: 0.85;
+      border-radius: 4px;
+    }
+
+    .floating-heart {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 999;
+      animation: flyUp 1.8s ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- СЛАЙД 1: Вопрос и убегающее Нет -->
+    <div class="slide active" id="slide1">
+      <div class="hero-box">
+        <div class="bunny-emoji">🐰❤️</div>
+      </div>
+      <div class="content-box">
+        <h1>Хочешь сходить со мной на свидание? ❤️</h1>
+        <p class="subtext">Выбирай сердцем...</p>
+        <div class="btn-row">
+          <button class="heart-btn" id="yesBtn">
+            <svg viewBox="0 0 32 29.6">
+              <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+            </svg>
+            <span>Да</span>
+          </button>
+          <button id="noBtn">Нет</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 2: Да, да, ДА -->
+    <div class="slide" id="slide2">
+      <div class="hero-box">
+        <div class="bunny-emoji">🥰💞</div>
+      </div>
+      <div class="content-box">
+        <h1>Подожди, ты действительно сказала да? 😳</h1>
+        <p class="subtext">Я думал, ты нажмёшь «нет» 🙈</p>
+        <button class="primary-btn" id="yesYesBtn">Да, да, ДА!</button>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 3: Выбор из 3 фильмов -->
+    <div class="slide" id="slide3">
+      <div class="content-box">
+        <h1>Что будем смотреть? 🎬</h1>
+        <p class="subtext">Выбери один из 3 фильмов</p>
+
+        <div class="movies-grid" id="moviesList">
+          <div class="movie-card" data-movie="Полчанки 2">
+            <div class="movie-poster">🎬</div>
+            <div class="movie-info">
+              <h3>Полчанки 2</h3>
+              <p>Продолжение истории</p>
+            </div>
+          </div>
+
+          <div class="movie-card" data-movie="Тентек кыз">
+            <div class="movie-poster">💃</div>
+            <div class="movie-info">
+              <h3>Тентек кыз</h3>
+              <p>Яркое настроение и эмоции</p>
+            </div>
+          </div>
+
+          <div class="movie-card" data-movie="Голодные игры">
+            <div class="movie-poster">🏹</div>
+            <div class="movie-info">
+              <h3>Голодные игры</h3>
+              <p>Напряжение и драйв</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="toDateBtn" disabled>Продолжить</button>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 4: Вычисление даты (81 : 9 = 9 -> 9 декабря) -->
+    <div class="slide" id="slide4">
+      <div class="hero-box" style="padding: 18px;">
+        <div class="bunny-emoji" style="font-size: 64px;">🧮💖</div>
+      </div>
+      <div class="content-box">
+        <h1>Узнай число декабря</h1>
+        <p class="subtext">Посчитай, чтобы открыть дату свидания</p>
+
+        <div class="math-box">
+          <div class="math-equation">81 : 9 = ?</div>
+          <div class="math-hint">Выбери правильный ответ ниже</div>
+        </div>
+
+        <div class="choices-row">
+          <button class="choice-btn" data-val="9">9</button>
+          <button class="choice-btn" data-val="6">6</button>
+          <button class="choice-btn" data-val="7">7</button>
+        </div>
+
+        <div class="feedback-msg" id="mathFeedback"></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 5: Билет на свидание -->
+    <div class="slide" id="slide5">
+      <div class="content-box">
+        <div class="ticket">
+          <div class="ticket-top">Официальное приглашение</div>
+          <div class="ticket-title">Билет на свидание ❤️</div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-row">
+            <span>Фильм:</span>
+            <span id="ticketMovie">—</span>
+          </div>
+          <div class="ticket-row">
+            <span>Дата:</span>
+            <span id="ticketDate">9 декабря</span>
+          </div>
+          <div class="ticket-row">
+            <span>Время:</span>
+            <span id="ticketTime">19:00</span>
+          </div>
+          <div class="ticket-row">
+            <span>Места:</span>
+            <span>VIP для двоих 🍿</span>
+          </div>
+          <div class="barcode"></div>
+        </div>
+
+        <h1>Рад, что не отказалась ❤️</h1>
+        <p class="subtext" style="margin-bottom: 0;">Сделай скрин билета и отправь мне 💌</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const yesYesBtn = document.getElementById('yesYesBtn');
+    const toDateBtn = document.getElementById('toDateBtn');
+    const mathFeedback = document.getElementById('mathFeedback');
+
+    let selectedMovie = '';
+    let yesScale = 1;
+
+    function showSlide(slideId) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.getElementById(slideId).classList.add('active');
+    }
+
+    function burstHearts(count = 28) {
+      const emojis = ['❤️', '💖', '💋', '💕', '🥰', '💘'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = (window.innerWidth / 2) + 'px';
+        el.style.top = (window.innerHeight / 2) + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 90 + Math.random() * 220;
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', (Math.sin(angle) * dist - 80) + 'px');
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+    }
+
+    function moveNoBtn() {
+      noBtn.style.position = 'fixed';
+      const pad = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+      const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+
+      const x = Math.max(pad, Math.floor(Math.random() * maxX));
+      const y = Math.max(pad, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      yesScale = Math.min(yesScale + 0.1, 1.8);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('mouseover', moveNoBtn);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoBtn();
+    });
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoBtn();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      noBtn.style.display = 'none';
+      burstHearts(32);
+      showSlide('slide2');
+    });
+
+    yesYesBtn.addEventListener('click', () => {
+      burstHearts(20);
+      showSlide('slide3');
+    });
+
+    document.querySelectorAll('.movie-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.movie-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedMovie = card.dataset.movie;
+        toDateBtn.disabled = false;
+      });
+    });
+
+    toDateBtn.addEventListener('click', () => {
+      showSlide('slide4');
+    });
+
+    // Проверка ответа 81 : 9 = 9 -> открывается 9 декабря
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.val;
+        if (val === '9') {
+          mathFeedback.textContent = 'Верно! Это 9 декабря ✨';
+          document.getElementById('ticketMovie').textContent = selectedMovie;
+          document.getElementById('ticketDate').textContent = '9 декабря';
+          burstHearts(36);
+          setTimeout(() => {
+            showSlide('slide5');
+          }, 450);
+        } else {
+          btn.classList.remove('wrong');
+          void btn.offsetWidth;
+          btn.classList.add('wrong');
+          mathFeedback.textContent = 'Неа, посчитай ещё раз 😊';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
