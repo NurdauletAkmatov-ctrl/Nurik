@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Камиллы</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff6e5;
+      background-color: #3a0610;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212, 163, 74, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(185, 28, 56, 0.45) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4a34a' stroke-width='1.1' stroke-opacity='0.24'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(145deg, #2b040b 0%, #6b0d1d 50%, #3a0610 100%);
+      background-size: auto, auto, 80px 80px, 220% 220%;
+      animation: royalBg 14s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes royalBg {
+      0%, 100% { background-position: 0 0, 0 0, 0 0, 0% 50%; }
+      50% { background-position: 0 0, 0 0, 40px 40px, 100% 50%; }
+    }
+
+    .burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 24px;
+      animation: flyParticle 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes flyParticle {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 410px;
+      background:
+        url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 2 L54 28 L28 54 L2 28 Z' fill='none' stroke='%23e5b869' stroke-width='0.8' stroke-opacity='0.15'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, #5c0b19 0%, #3a0610 60%, #260309 100%);
+      border: 2px solid #d4a34a;
+      border-radius: 26px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 4px rgba(212, 163, 74, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.32s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ornament {
+      color: #e5b869;
+      font-size: 14px;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #ffe4a8;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 21px;
+      color: #ffe4a8;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .apology {
+      font-size: 14.5px;
+      color: #f8dfc0;
+      line-height: 1.55;
+      background: rgba(255, 224, 166, 0.08);
+      border: 1px solid rgba(212, 163, 74, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: #f6dab8;
+      line-height: 1.45;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 92px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .gold-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: 1.5px solid #fff0c2;
+      background: linear-gradient(95deg, #b88228 0%, #f5cf76 50%, #c48d30 100%);
+      color: #2f040b;
+      box-shadow: 0 10px 22px rgba(212, 163, 74, 0.3);
+    }
+
+    .sub-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(255, 224, 166, 0.09);
+      border: 1.5px solid #d4a34a;
+      color: #ffe4a8;
+      font-size: 15px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #f5cf76, #c48d30);
+      color: #2f040b;
+      padding: 14px 28px;
+      animation: pulseBtn 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    #noBtn {
+      background: rgba(255, 240, 214, 0.12);
+      border: 1.5px solid rgba(212, 163, 74, 0.55);
+      color: #f4d39c;
+    }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f5cf76;
+      margin-bottom: 10px;
+    }
+
+    .poster-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #d4a34a;
+      background: #240308;
+      margin-bottom: 12px;
+      animation: popImg 0.3s ease;
+    }
+
+    @keyframes popImg {
+      from { opacity: 0.4; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .movie-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffe8b8;
+      margin-bottom: 4px;
+    }
+
+    .alert-text {
+      min-height: 24px;
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffd166;
+    }
+
+    /* Чипсы Lay's */
+    .chips-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .flavor-btn {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #d4a34a;
+      background: linear-gradient(160deg, #7a1023 0%, #3d0610 100%);
+      color: #ffe8b8;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Декабрь и пример */
+    .december-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(212, 163, 74, 0.18);
+      border: 1.5px solid #d4a34a;
+      color: #ffe4a8;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .math-box {
+      margin: 14px 0;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 224, 166, 0.09);
+      border: 2px solid #d4a34a;
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffe6ad;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      padding: 14px 0;
+      border: 1.5px solid #d4a34a;
+      background: #5c0b19;
+      color: #ffe6ad;
+      font-size: 20px;
+    }
+
+    .hint {
+      min-height: 22px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #f5cf76;
+    }
+
+    /* Билет */
+    .ticket {
+      margin-top: 14px;
+      background: linear-gradient(155deg, #7a1023 0%, #480713 65%, #29030a 100%);
+      border: 2px solid #e5b869;
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: left;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .ticket-top {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #f5cf76;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .ticket-movie {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff1cc;
+      margin-bottom: 10px;
+    }
+
+    .ticket-line {
+      font-size: 14px;
+      color: #f8dfc0;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .send-badge {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(95deg, #c79030, #f7d581, #c79030);
+      color: #2f040b;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+  <div class="burst-layer" id="burstLayer"></div>
+
+  <div class="card">
+    <!-- 1. Извинение + приглашение -->
+    <section class="screen active" id="screenInvite">
+      <div class="ornament">✦ ❖ ✦</div>
+      <h1>Камилла, прости меня, пойдём в кино? ❤️</h1>
+      <div class="apology">
+        Я искренне прошу прощения за всё. Ты мне очень дорога, и я правда хочу загладить вину и классно провести время в кино ✨
+      </div>
+      <div class="arena">
+        <button id="yesBtn" type="button" onclick="onYes()">Да! 💖</button>
+        <button id="noBtn" type="button" onmouseover="runNo()" ontouchstart="runNo()" onclick="runNo()">Нет 🙈</button>
+      </div>
+    </section>
+
+    <!-- 2. Да-да-да! Молодец, Камилла -->
+    <section class="screen" id="screenYes">
+      <div class="ornament">✦ ❖ ✦</div>
+      <h2>Да-да-да! Молодец, Камилла 🥰</h2>
+      <p>Погнали по очереди выберем фильм 🍿✨</p>
+      <button class="gold-btn" type="button" onclick="startMovies()">Да, да, ДА ✨</button>
+    </section>
+
+    <!-- 3. Слайды фильмов (на Голодных играх нельзя выбрать) -->
+    <section class="screen" id="screenMovies">
+      <div class="slide-top">
+        <span>❖ Выбор фильма</span>
+        <span id="movieCounter">1 / 3</span>
+      </div>
+      <div class="poster-box" id="posterBox">
+        <img id="movieImg" alt="Постер фильма" />
+      </div>
+      <div class="movie-title" id="movieTitle"></div>
+      <button class="gold-btn" type="button" onclick="selectMovie()">Выбрать этот фильм 🎟️</button>
+      <button class="sub-btn" type="button" onclick="nextMovie()">Следующий слайд →</button>
+      <div class="alert-text" id="movieAlert"></div>
+    </section>
+
+    <!-- 4. Новый слайд: чипсы Lay's -->
+    <section class="screen" id="screenChips">
+      <div class="ornament">✦ ❖ ✦</div>
+      <h2>Чипсы Lay's 🥔</h2>
+      <p>Выбери вкус чипсов:</p>
+      <div class="chips-grid">
+        <button class="flavor-btn" type="button" onclick="pickChips('крабовый')">🦀 крабовый</button>
+        <button class="flavor-btn" type="button" onclick="pickChips('сметано зелень')">🌿 сметано зелень</button>
+        <button class="flavor-btn" type="button" onclick="pickChips('сырный')">🧀 сырный</button>
+      </div>
+    </section>
+
+    <!-- 5. Декабрь + пример 16 - 8 = 8 -->
+    <section class="screen" id="screenMath">
+      <div class="ornament">✦ ❖ ✦</div>
+      <div class="december-tag">❄️ Декабрь</div>
+      <h2>Реши пример:</h2>
+      <div class="math-box">16 - 8 = ?</div>
+      <div class="opts">
+        <button class="opt-btn" type="button" onclick="checkMath(8)">8</button>
+        <button class="opt-btn" type="button" onclick="checkMath(5)">5</button>
+        <button class="opt-btn" type="button" onclick="checkMath(9)">9</button>
+      </div>
+      <div class="hint" id="mathHint"></div>
+    </section>
+
+    <!-- 6. Билет -->
+    <section class="screen" id="screenTicket">
+      <div class="ornament">✦ ❖ ✦</div>
+      <h2>Билет готов! 🎟️</h2>
+      <div class="ticket">
+        <div class="ticket-top">CINEMA PASS • ДЕКАБРЬ</div>
+        <div class="ticket-movie" id="ticketMovie"></div>
+        <div class="ticket-line">Гость: <b>Камилла</b></div>
+        <div class="ticket-line">Место: <b>Космопарк</b></div>
+        <div class="ticket-line">Месяц: <b>Декабрь</b></div>
+        <div class="ticket-line" id="ticketChips"></div>
+        <div class="send-badge">Скинь билет мне 💌</div>
+      </div>
+      <button class="sub-btn" type="button" onclick="startMovies()">Поменять фильм</button>
+    </section>
+  </div>
+
+  <script>
+    const movies = [
+      { base: "IMG_5368", name: "Полчанки 2 🎉", locked: false },
+      { base: "IMG_5369", name: "Тентек кыз 😂", locked: false },
+      { base: "IMG_5370", name: "Голодные игры: Баллада о змеях и певчих птицах 🔥", locked: true }
+    ];
+
+    const exts = [".jpg", ".jpeg", ".JPG", ".JPEG"];
+    let idx = 0;
+    let chipsChoice = "крабовый";
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function burst() {
+      const layer = document.getElementById("burstLayer");
+      const emojis = ["❤️", "✨", "💛", "💋", "💖"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = "50%";
+        el.style.top = "50%";
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.3 - 0.15);
+        const dist = 100 + Math.random() * 170;
+        el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        el.style.setProperty("--ty", `${Math.sin(angle) * dist - 30}px`);
+        el.style.setProperty("--rot", `${Math.floor(Math.random() * 80 - 40)}deg`);
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+    }
+
+    function onYes() {
+      burst();
+      showScreen("screenYes");
+    }
+
+    function loadImg(img, base) {
+      let i = 0;
+      function tryNext() {
+        if (i >= exts.length) return;
+        img.src = base + exts[i++];
+      }
+      img.onerror = tryNext;
+      tryNext();
+    }
+
+    function renderMovie() {
+      const m = movies[idx];
+      const box = document.getElementById("posterBox");
+      box.style.animation = "none";
+      void box.offsetWidth;
+      box.style.animation = "popImg 0.3s ease";
+
+      loadImg(document.getElementById("movieImg"), m.base);
+      document.getElementById("movieTitle").textContent = m.name;
+      document.getElementById("movieCounter").textContent = `${idx + 1} / ${movies.length}`;
+      document.getElementById("movieAlert").textContent = "";
+    }
+
+    function startMovies() {
+      idx = 0;
+      renderMovie();
+      showScreen("screenMovies");
+    }
+
+    function nextMovie() {
+      idx = (idx + 1) % movies.length;
+      renderMovie();
+    }
+
+    function selectMovie() {
+      if (movies[idx].locked) {
+        document.getElementById("movieAlert").textContent = "тебя в 11 не отпустят";
+        return;
+      }
+      document.getElementById("movieAlert").textContent = "";
+      showScreen("screenChips");
+    }
+
+    function pickChips(flavor) {
+      chipsChoice = flavor;
+      document.getElementById("mathHint").textContent = "";
+      showScreen("screenMath");
+    }
+
+    function checkMath(ans) {
+      const hint = document.getElementById("mathHint");
+      if (ans === 8) {
+        hint.textContent = "Правильно! ✨";
+        document.getElementById("ticketMovie").textContent = movies[idx].name;
+        document.getElementById("ticketChips").textContent = `Чипсы Lay's: ${chipsChoice}`;
+        burst();
+        setTimeout(() => {
+          hint.textContent = "";
+          showScreen("screenTicket");
+        }, 550);
+      } else {
+        hint.textContent = "Не-а, попробуй ещё раз ❤️";
+      }
+    }
+
+    function runNo() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.floor(Math.random() * 110) - 85;
+      const y = Math.floor(Math.random() * 56) - 28;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    renderMovie();
+  </script>
+</body>
+</html>
