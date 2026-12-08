@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Письмо Дедушке Морозу</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #991b1b 0%, #450a0a 55%, #1c0505 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Снежинки на фоне */
+    .snowflakes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(50vh) translateX(14px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(105vh) translateX(-10px) rotate(360deg);
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .slide {
+      display: none;
+      background: rgba(255, 255, 255, 0.96);
+      color: #1f2937;
+      border-radius: 28px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.25);
+      border: 2px solid #dc2626;
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Новогодняя шапка в красно-белых тонах */
+    .garland {
+      display: flex;
+      justify-content: space-around;
+      margin: -6px 0 14px;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      background: #dc2626;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.7);
+      animation: blink 1.6s infinite alternate;
+    }
+
+    .bulb:nth-child(even) {
+      background: #ffffff;
+      border: 1px solid #fca5a5;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+      animation-delay: 0.7s;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.55; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Первый слайд с Дедом Морозом */
+    .santa-stage {
+      background: linear-gradient(180deg, #fee2e2 0%, #fff1f2 65%, #ffffff 100%);
+      border: 2px solid #fecaca;
+      border-radius: 22px;
+      padding: 18px 14px 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .santa-svg {
+      width: 145px;
+      height: 155px;
+      animation: santaFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes santaFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .santa-tag {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    .greeting-box {
+      background: #fff5f5;
+      border-left: 4px solid #dc2626;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #7f1d1d;
+      font-weight: 500;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.35);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #b91c1c;
+      border: 2px solid #fecaca;
+      margin-top: 10px;
+    }
+
+    /* Второй слайд — бумага кофейного цвета */
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .letter-title {
+      margin: 0;
+      font-size: 20px;
+      color: #991b1b;
+      font-weight: 800;
+    }
+
+    .coffee-paper-wrap {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 29px,
+          rgba(120, 72, 42, 0.14) 30px
+        ),
+        linear-gradient(155deg, #e7cfa9 0%, #d9b88c 55%, #cfa876 100%);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow:
+        inset 0 0 28px rgba(101, 58, 28, 0.25),
+        0 10px 24px rgba(92, 52, 24, 0.2);
+      border: 1px solid #b88b58;
+      margin-bottom: 14px;
+    }
+
+    .coffee-salutation {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: #5c3418;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    textarea.coffee-input {
+      width: 100%;
+      min-height: 175px;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      line-height: 30px;
+      color: #3e220e;
+      padding: 0;
+    }
+
+    textarea.coffee-input::placeholder {
+      color: rgba(92, 52, 24, 0.55);
+      font-style: italic;
+    }
+
+    /* Анимация подсказки про эльфа Нурика после написания */
+    .elf-hint {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(10px);
+      overflow: hidden;
+      transition: max-height 0.45s ease, opacity 0.45s ease, transform 0.45s ease, margin 0.35s ease;
+      background: #fef2f2;
+      border: 1.5px dashed #ef4444;
+      border-radius: 14px;
+      padding: 0 14px;
+      margin-bottom: 0;
+      color: #991b1b;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .elf-hint.visible {
+      max-height: 120px;
+      opacity: 1;
+      transform: translateY(0);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      animation: pulseHint 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.25); }
+      50% { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+    }
+
+    /* Сцена закрытия конверта и улёта на санях */
+    .fly-stage {
+      min-height: 290px;
+      background: linear-gradient(180deg, #7f1d1d 0%, #991b1b 55%, #fee2e2 100%);
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 2px solid #fecaca;
+    }
+
+    .sleigh-scene {
+      position: relative;
+      width: 240px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sleighFlyAway 2.4s cubic-bezier(0.35, 0.05, 0.65, 0.95) forwards;
+    }
+
+    @keyframes sleighFlyAway {
+      0% {
+        transform: translate(0, 12px) scale(0.95);
+        opacity: 1;
+      }
+      35% {
+        transform: translate(0, 0px) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(260px, -210px) scale(0.55) rotate(-12deg);
+        opacity: 0;
+      }
+    }
+
+    .envelope-flap {
+      transform-origin: 120px 72px;
+      animation: closeFlap 0.65s ease forwards;
+    }
+
+    @keyframes closeFlap {
+      0% {
+        transform: rotateX(165deg);
+      }
+      100% {
+        transform: rotateX(0deg);
+      }
+    }
+
+    .done-caption {
+      text-align: center;
+      color: #7f1d1d;
+      margin-bottom: 14px;
+    }
+
+    .done-caption h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #991b1b;
+    }
+
+    .done-caption p {
+      margin: 0;
+      font-size: 14px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="snowflakes" id="snowflakes"></div>
+
+  <div class="app">
+    <!-- СЛАЙД 1: Дед Мороз -->
+    <section class="slide active" id="slide1">
+      <div class="garland">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span>
+      </div>
+
+      <div class="santa-stage">
+        <svg class="santa-svg" viewBox="0 0 160 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Тело / шуба -->
+          <path d="M44 102C44 86 58 76 80 76C102 76 116 86 116 102L122 154H38L44 102Z" fill="#DC2626"/>
+          <!-- Белая опушка -->
+          <rect x="36" y="146" width="88" height="12" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <rect x="73" y="78" width="14" height="70" fill="#FFFFFF"/>
+          <!-- Пояс -->
+          <rect x="42" y="118" width="76" height="10" fill="#1F2937"/>
+          <rect x="70" y="116" width="20" height="14" rx="3" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+          <!-- Руки -->
+          <path d="M45 92L24 114L32 122L50 105" fill="#DC2626"/>
+          <circle cx="26" cy="119" r="8" fill="#FFFFFF"/>
+          <path d="M115 92L136 112L128 120L110 105" fill="#DC2626"/>
+          <circle cx="134" cy="117" r="8" fill="#FFFFFF"/>
+          <!-- Лицо -->
+          <circle cx="80" cy="56" r="22" fill="#FDE68A"/>
+          <!-- Глаза и щёчки -->
+          <circle cx="72" cy="53" r="2.6" fill="#1F2937"/>
+          <circle cx="88" cy="53" r="2.6" fill="#1F2937"/>
+          <circle cx="66" cy="59" r="4" fill="#FCA5A5" opacity="0.7"/>
+          <circle cx="94" cy="59" r="4" fill="#FCA5A5" opacity="0.7"/>
+          <!-- Нос -->
+          <circle cx="80" cy="57" r="4" fill="#F87171"/>
+          <!-- Борода -->
+          <path d="M56 60C56 78 66 90 80 90C94 90 104 78 104 60C97 65 89 63 80 63C71 63 63 65 56 60Z" fill="#FFFFFF"/>
+          <!-- Шапка -->
+          <path d="M56 46C58 24 72 14 86 16C102 18 114 30 122 44L112 48C104 38 94 31 82 30C70 29 62 36 58 46H56Z" fill="#DC2626"/>
+          <rect x="54" y="42" width="54" height="11" rx="5.5" fill="#FFFFFF"/>
+          <circle cx="123" cy="46" r="8" fill="#FFFFFF"/>
+        </svg>
+        <div><span class="santa-tag">СЛОВА ОТ ДЕДА МОРОЗА</span></div>
+      </div>
+
+      <div class="greeting-box">
+        Камилла привет скоро Новый год ты не забыла написать мне письмо
+      </div>
+
+      <button class="btn btn-red" id="toLetterBtn" type="button">Написать письмо ✉️</button>
+    </section>
+
+    <!-- СЛАЙД 2: Письмо на бумаге кофейного цвета -->
+    <section class="slide" id="slide2">
+      <div class="garland">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span>
+      </div>
+
+      <div class="letter-header">
+        <h2 class="letter-title">🎄 Твоё письмо</h2>
+      </div>
+
+      <div class="coffee-paper-wrap">
+        <div class="coffee-salutation">Дорогой Дедушка Мороз...</div>
+        <textarea
+          class="coffee-input"
+          id="letterTextarea"
+          placeholder="Напиши здесь всё, о чём мечтаешь в этот Новый год..."
+        ></textarea>
+      </div>
+
+      <div class="elf-hint" id="elfHint">
+        ✨ Не забудь скинуть моему эльфу Нурику ✨
+      </div>
+
+      <button class="btn btn-red" id="sealBtn" type="button">Запечатать и отправить на санях 🛷</button>
+      <button class="btn btn-white" id="backToSantaBtn" type="button">← Назад к Дедушке Морозу</button>
+    </section>
+
+    <!-- СЛАЙД 3: Конверт закрывается и улетает на санях -->
+    <section class="slide" id="slide3">
+      <div class="garland">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span>
+      </div>
+
+      <div class="fly-stage">
+        <div class="sleigh-scene" id="sleighScene">
+          <svg width="230" height="160" viewBox="0 0 230 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Сани -->
+            <path d="M45 112H165C178 112 186 102 188 90" stroke="#FDE68A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M55 78H172L160 106H66L55 78Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M48 76H178" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Закрывающийся конверт в санях -->
+            <g id="envelopeGroup">
+              <rect x="82" y="42" width="68" height="44" rx="5" fill="#F5E6CC" stroke="#92400E" stroke-width="2"/>
+              <path d="M84 44L116 66L148 44" stroke="#B45309" stroke-width="2" fill="none"/>
+              <polygon class="envelope-flap" points="82,42 150,42 116,65" fill="#E6CFA8" stroke="#92400E" stroke-width="2"/>
+              <circle cx="116" cy="63" r="6" fill="#DC2626"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="done-caption">
+        <h2>Письмо улетело на санях!</h2>
+        <p>Не забудь скинуть моему эльфу Нурику ✨</p>
+      </div>
+
+      <!-- Замени YOUR_USERNAME на свой юзернейм в Telegram без @ при необходимости -->
+      <a class="btn btn-red" id="tgShareBtn" href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener">
+        Скинуть эльфу Нурику в Telegram
+      </a>
+      <button class="btn btn-white" id="writeAgainBtn" type="button">Написать ещё одно письмо</button>
+    </section>
+  </div>
+
+  <script>
+    // Генерация снежинок
+    const snowContainer = document.getElementById('snowflakes');
+    const snowChars = ['❄', '❅', '✦', '•'];
+    for (let i = 0; i < 26; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = snowChars[i % snowChars.length];
+      flake.style.left = Math.random() * 100 + '%';
+      flake.style.fontSize = (12 + Math.random() * 14) + 'px';
+      flake.style.animationDuration = (6 + Math.random() * 7) + 's';
+      flake.style.animationDelay = (-Math.random() * 8) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    const slide1 = document.getElementById('slide1');
+    const slide2 = document.getElementById('slide2');
+    const slide3 = document.getElementById('slide3');
+    const toLetterBtn = document.getElementById('toLetterBtn');
+    const backToSantaBtn = document.getElementById('backToSantaBtn');
+    const letterTextarea = document.getElementById('letterTextarea');
+    const elfHint = document.getElementById('elfHint');
+    const sealBtn = document.getElementById('sealBtn');
+    const sleighScene = document.getElementById('sleighScene');
+    const tgShareBtn = document.getElementById('tgShareBtn');
+    const writeAgainBtn = document.getElementById('writeAgainBtn');
+
+    function showSlide(target) {
+      [slide1, slide2, slide3].forEach(s => s.classList.remove('active'));
+      target.classList.add('active');
+    }
+
+    toLetterBtn.addEventListener('click', () => {
+      showSlide(slide2);
+      letterTextarea.focus();
+    });
+
+    backToSantaBtn.addEventListener('click', () => {
+      showSlide(slide1);
+    });
+
+    // Появление надписи про эльфа Нурика после того, как она напишет письмо
+    let typingTimer = null;
+    letterTextarea.addEventListener('input', () => {
+      const hasText = letterTextarea.value.trim().length > 0;
+      clearTimeout(typingTimer);
+      if (!hasText) {
+        elfHint.classList.remove('visible');
+        return;
+      }
+      typingTimer = setTimeout(() => {
+        if (letterTextarea.value.trim().length > 0) {
+          elfHint.classList.add('visible');
+        }
+      }, 450);
+    });
+
+    // Закрытие конверта и улет на санях
+    sealBtn.addEventListener('click', () => {
+      const text = letterTextarea.value.trim() || 'С Новым годом, Дедушка Мороз!';
+      tgShareBtn.href =
+        'https://t.me/YOUR_USERNAME?text=' +
+        encodeURIComponent('Письмо Дедушке Морозу от Камиллы:\n' + text);
+
+      showSlide(slide3);
+
+      // Перезапуск анимации закрытия конверта и улёта на санях
+      sleighScene.style.animation = 'none';
+      void sleighScene.offsetWidth;
+      sleighScene.style.animation =
+        'sleighFlyAway 2.5s cubic-bezier(0.35, 0.05, 0.65, 0.95) forwards';
+    });
+
+    writeAgainBtn.addEventListener('click', () => {
+      showSlide(slide2);
+    });
+  </script>
+</body>
+</html>
