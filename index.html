@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Письмо Дедушке Морозу</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b1d3a 0%, #163a6d 60%, #e6f2ff 100%);
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      user-select: none;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      background: #fffdf9;
+      border: 2px solid #d97706;
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s, background-color 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #b91c1c;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status.error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <span class="badge">Новогодняя почта</span>
+      <h1>Письмо Дедушке Морозу</h1>
+      <p class="subtitle">Расскажи о своих успехах за год и напиши заветное желание</p>
+    </header>
+
+    <form id="letterForm" novalidate>
+      <div class="form-group">
+        <label for="childName">Как тебя зовут?</label>
+        <input
+          type="text"
+          id="childName"
+          name="childName"
+          placeholder="Например, Нурик"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="childAge">Сколько тебе лет?</label>
+        <input
+          type="number"
+          id="childAge"
+          name="childAge"
+          min="1"
+          max="120"
+          placeholder="Например, 12"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="wishText">Текст письма</label>
+        <textarea
+          id="wishText"
+          name="wishText"
+          placeholder="Дорогой Дедушка Мороз, в этом году я..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Отправить письмо</button>
+        <button type="button" id="clearBtn" class="btn-secondary">Очистить</button>
+      </div>
+
+      <div id="statusBox" class="status" role="alert" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "santa_letter_draft_v1";
+    const form = document.getElementById("letterForm");
+    const nameInput = document.getElementById("childName");
+    const ageInput = document.getElementById("childAge");
+    const wishInput = document.getElementById("wishText");
+    const clearBtn = document.getElementById("clearBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    function showStatus(type, message) {
+      statusBox.className = `status ${type}`;
+      statusBox.textContent = message;
+    }
+
+    function saveDraft() {
+      const draft = {
+        name: nameInput.value,
+        age: ageInput.value,
+        wish: wishInput.value
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      } catch (e) {
+        // Игнорируем ошибку, если хранилище недоступно
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (draft.name) nameInput.value = draft.name;
+        if (draft.age) ageInput.value = draft.age;
+        if (draft.wish) wishInput.value = draft.wish;
+      } catch (e) {
+        // Игнорируем поврежденные данные
+      }
+    }
+
+    function createSnowflakes(count = 24) {
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${12 + Math.random() * 14}px`;
+        flake.style.opacity = `${0.4 + Math.random() * 0.6}`;
+        const duration = 7 + Math.random() * 8;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `-${Math.random() * duration}s`;
+        fragment.appendChild(flake);
+      }
+      document.body.appendChild(fragment);
+    }
+
+    [nameInput, ageInput, wishInput].forEach((el) => {
+      el.addEventListener("input", saveDraft);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const wish = wishInput.value.trim();
+
+      if (!name) {
+        showStatus("error", "Пожалуйста, напиши своё имя.");
+        nameInput.focus();
+        return;
+      }
+
+      if (!wish) {
+        showStatus("error", "Пожалуйста, напиши текст письма или желание.");
+        wishInput.focus();
+        return;
+      }
+
+      showStatus(
+        "success",
+        `Письмо от ${name} успешно подготовлено! Дедушка Мороз уже получил его и обязательно прочитает.`
+      );
+    });
+
+    clearBtn.addEventListener("click", () => {
+      form.reset();
+      statusBox.className = "status";
+      statusBox.textContent = "";
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        // Игнорируем ошибку хранилища
+      }
+    });
+
+    loadDraft();
+    createSnowflakes();
+  </script>
+</body>
+</html>
